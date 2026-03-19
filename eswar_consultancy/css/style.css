@@ -1,0 +1,558 @@
+/* 1. Global Reset */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    box-sizing: border-box;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+     font-family: "Poppins", sans-serif;
+    background:grey; /* White space rakunda background black uncha */
+    color: #fff;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* 2. Header Fix (Glow and Alignment) */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+   /* Glow povalante idi pure black transparency undali */
+    backdrop-filter: blur(8px);
+    padding: 5px 0;
+    transition: 0.3s;
+}
+
+/* Scroll ayyaka apply ayye class */
+.header.scrolled {
+    background: rgba(255, 255, 255, 0.98) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+header .container-fluid {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-right: 2% !important;
+    padding-left: 2%;
+}
+
+.header img {
+    max-height: 50px !important;
+    width: auto;
+}
+
+/* 3. Navbar Desktop */
+.navbar {
+    display: flex;
+    align-items: center;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li a {
+    color:#002D62 !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    position: relative;
+}
+
+.navbar ul li a:hover, 
+.navbar ul li a.active {
+    color: #f4b400 !important;
+}
+
+.navbar ul li a::after {
+    content: "";
+    position: absolute;
+    width: 0; /* Start at 0 */
+    height: 2px;
+    bottom: -5px;
+    left: 50%; /* Start from middle */
+    background-color: #f4b400; /* Match your theme gold */
+    transition: 0.3s;
+    transform: translateX(-50%);
+}
+
+
+.navbar ul li a:hover::after,
+.navbar ul li a.active::after {
+    width: 100%; /* Grow to full width */
+}
+.hero h2 span::after {
+    content: "";
+    position: absolute;
+    width: 20%; /* Start at 0 */
+    height: 2px;
+    bottom: -5px;
+    left: 50%; /* Start from middle */
+    background-color:#C5A059; /* Match your theme gold */
+    transition: 0.3s;
+    transform: translateX(-50%);
+}
+
+
+.hero {
+    margin-top: 0 !important;
+    padding: 0 !important;
+   
+}
+.carousel-inner{
+    position: relative;
+    display: flex;
+}
+.col-lg-8{
+    position: absolute;
+}
+#hero-carousel {
+    position: relative;
+    overflow: hidden;
+}
+
+#hero-carousel .carousel-item {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Info Layer positioning */
+.hero .info {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100; /* Images paina ravalante idi high undali */
+    text-align: center;
+    pointer-events: none; /* Mouse clicks buttons ki vellalante idi important */
+}
+
+/* Buttons and Links should be clickable */
+
+.hero .info .btn-get-started {
+    pointer-events: auto; /* Button matram click avvali */
+}
+/* 4. Hero Section & Carousel Fix */
+
+/* Image overlay - venuka images kanipinchali ante idi 0.5 undali */
+#hero-carousel .carousel-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(255, 255, 255, 0.4); 
+}
+
+
+.hero h2 {
+    font-size: 56px;
+    font-weight: 700;
+    color:#C5A059;
+    margin-bottom: 20px;
+    animation: fadeDown 1s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.hero h2 span {
+    color:white;
+    height: 3px;
+    
+}
+
+.hero p {
+    font-size: 1.25rem;
+    color:gray;
+    animation: fadeUp 1s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.btn-get-started {
+    background:#C5A059;
+    color: #fff;
+    padding: 12px 35px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    animation: fadeUp 1s ease forwards;
+  animation-delay: 0.3s;
+   
+}
+.btn-get-started:hover{
+    background:grey;
+    color: #fff;
+    padding: 12px 35px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+   
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade Up */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Animation for text coming from Top to Bottom */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animation for text coming from Bottom to Top (Best for Hero Subtext) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* 5. Mobile Responsive (Overflow and Menu Fix) */
+.mobile-nav-toggle {
+    display: none;
+    font-size: 32px;
+    cursor: pointer;
+    color:#C5A059;
+    z-index: 9999;
+} 
+
+.services{
+    width: 100%;
+    height: 100vh;
+    background:whitesmoke;
+}
+#get-started{
+    width: 100%;
+    height: 100vh;
+    background:whitesmoke;
+    padding: 5%;
+    animation: fadeInDown 1.2s ease-out forwards;
+}
+.content h3{
+    color: gray;
+}
+.content p{
+    color: grey;
+}
+.content h3 {
+    position: relative;
+    padding-bottom: 15px;
+    color: darkgray; /* Navy Blue */
+    font-weight: 700;
+}
+.content h3::after{
+    content: "";
+    position: absolute;
+    display: block;
+    width: 60px;      
+    height: 4px;       
+    background: #C5A059; 
+    bottom: 0;
+    left: 0;
+}
+.col-lg-5 {
+    background: #C5A059;
+    padding: 2%;
+    border-radius: 10px;
+}
+.loading, .error-message, .sent-message {
+  display: none; /* Starting lo kanipinchadhu */
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.sent-message {
+  color: #18d26e; /* Green for success */
+}
+
+.error-message {
+  color: #ed3c0d; /* Red for error */
+}
+
+.loading {
+  color: #C5A059; /* Nee brown color for loading */
+}
+.btn{
+    justify-content: left;
+    display: flex;
+}
+.send{
+    width: 100px;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    box-shadow:(255,255,255,0.1) ;
+    color: #C5A059;
+}
+.send:hover{
+    background-color: gray;
+    color: white;
+}
+
+.cards-projects{
+    margin-top: 3%;
+}
+.constructions{
+    background: white;
+    height: auto;
+    width: 100%;
+    padding: 5%;
+    color: gray;
+}
+.section-header h2 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px; /* Text ki lines ki madhyalo gap */
+    font-size: 32px;
+    font-weight: 700;
+    color: #002D62; /* Navy Blue */
+   
+}
+.section-header p{
+    color: gray;
+}
+
+.card-bg {
+    width: 100%;
+    min-height: 250px; /* Idhi must, lekapothe image zero height tho hide avthundi */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: block !important;
+}
+
+.card-body h4{
+    margin: 2%;
+    margin-left: 0px;
+    color:darkgray;
+}
+
+.serv{
+    margin: 5%;
+}
+.service-item{
+    width: 100%;
+    height: 300px;
+    background: white;
+    padding: 10%;
+}
+/* Icons visible avvadaniki idi add cheyi */
+.service-item .icon i {
+    font-size: 40px !important;
+    color: #C5A059 !important; /* Gold color */
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.card-item{
+    border: 2px solid lightgray;
+    padding: 2%;
+}
+#services{
+    padding: 2%;
+    width: 100%;
+    height: auto;
+    color: darkgray;
+}
+
+/* Edama vaipu line */
+.section-header h2::before {
+    content: "";
+    width: 60px;   /* Line podavu */
+    height: 3px;   /* Line thickness */
+    background-color: #C5A059; /* Nee Light Brown Code */
+}
+
+/* Kudi vaipu line */
+.section-header h2::after {
+    content: "";
+    width: 60px;
+    height: 3px;
+    background-color: #C5A059;
+}
+#testimonials{
+    width: 100%;
+    height: 100vh;
+    background: white;
+    padding: 5%;
+}
+
+.dual-upload-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Gallery input box lo icon kosam koncham space vadulthunnam */
+#galleryInput {
+  padding-right: 70px; 
+}
+
+/* Camera icon position fixing */
+.camera-action-btn {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  background:none; /* Nee theme gold color */
+  color: gray;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  z-index: 5;
+}
+.form-label{
+    color: #002D62;
+}
+/* Active dot color marchadaniki */
+.swiper-pagination-bullet-active {
+    background:#C5A059 !important; /* Blue badulu nee brand color */
+}
+
+/* Dots position leda margin marchadaniki */
+.swiper-pagination {
+    bottom: 10px !important;
+}
+
+.camera-action-btn i {
+  font-size: 18px;
+}
+
+.camera-action-btn span {
+  font-size: 9px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+  /* 1. Testimonial Background & Text Color */
+  #testimonials .testimonial-item {
+    background: #ffffff !important; /* Card White color */
+    color: #333333 !important;    /* Text Dark Gray */
+    border-radius:0px 15px 0px 15px !important;
+   background: gray;
+    margin: 10%;
+    padding: 10%;
+    border: 2px solid gray;
+    height: auto;
+
+  }
+  
+  
+ 
+  /* 2. Reviewer Name Color */
+  #testimonials .testimonial-item h4 {
+    color: #002D62 !important; /* Civil Consultants Blue */
+  }
+  #testimonials .testimonial-item p{
+    font-weight: 600;
+    color: gray;
+  } 
+
+  /* 3. Quote Symbols Forcefully Show */
+  #testimonials .testimonial-item p i {
+    display: inline-block !important;
+    visibility: visible !important;
+    color: #C5A059 !important; /* Gold color */
+    font-size: 20px !important;
+  }
+@media (max-width: 1200px) {
+    .mobile-nav-toggle {
+        display: block !important;
+    }
+
+    .navbar ul {
+        display: none !important; /* Desktop menu hidden */
+    }
+
+    /* Mobile Menu Box */
+    .mobile-nav-active .navbar ul {
+        display: flex !important;
+        position: fixed;
+        flex-direction: column;
+        top: 70px;
+        right: 20px;
+        width: 40%;
+        background-color: #ffffff; /* White bg for better contrast */
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 30px rgba(0,0,0,0.5);
+    }
+
+    .mobile-nav-active .navbar ul li a {
+        color: #333 !important; /* Black text on white bg */
+        padding: 12px 0;
+        display: block;
+    }
+    #get-started{
+    width: 100%;
+    height: auto;
+    background:whitesmoke;
+    padding: 5%;
+    animation: fadeInDown 1.2s ease-out forwards;
+}
+    
+    /* Hero Text size for Mobile */
+    .hero h2 {
+        font-size: 32px !important;
+        padding: 0 10px;
+    }
+    
+    .hero p {
+        font-size: 1rem !important;
+        padding: 0 20px;
+    }
+    .navbar ul li a:hover::after,
+.navbar ul li a.active::after {
+    width: 100%; /* Grow to full width */
+}
+}
